@@ -97,7 +97,7 @@ You can run tests using the Cypress Test Runner or via command line (headless mo
 ---
 
 ## ⚙️ CI/CD Integration
-* A **GitHub Actions** workflow runs the full suite in headless Chrome on every push and pull request to `main`, and can also be started manually from the **Actions** tab.
+* A **GitHub Actions** workflow runs the full suite headless (Electron, bundled with Cypress) on every push and pull request to `main`, and can also be started manually from the **Actions** tab.
 * Dependencies are installed with `npm ci` and cached by the official `cypress-io/github-action`.
 * On failure, **screenshots** are uploaded as a build artifact (`cypress-screenshots`).
 * Failed tests are retried once in CI to absorb network blips from the live demo site.
