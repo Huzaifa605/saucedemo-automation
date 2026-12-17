@@ -1,6 +1,8 @@
 # 🤖 SauceDemo Automation Framework
 
-This repository contains the Cypress-based test automation framework for the [SauceDemo e-commerce application](https://www.saucedemo.com/), built as part of the **Numeo AI take-home assignment**.
+[![Cypress Tests](https://github.com/Huzaifa605/saucedemo-automation/actions/workflows/cypress-tests.yml/badge.svg)](https://github.com/Huzaifa605/saucedemo-automation/actions/workflows/cypress-tests.yml)
+
+This repository contains the Cypress-based test automation framework for the [SauceDemo e-commerce application](https://www.saucedemo.com/).
 
 ---
 
@@ -42,15 +44,20 @@ The framework is designed using Cypress with **Page Object Model (POM)** best pr
 ## Folder Structure
 
 ```
-project-root/
+saucedemo-automation/
+ ├── .github/
+ │   └── workflows/
+ │        └── cypress-tests.yml
  ├── cypress/
  │   ├── e2e/
- │   │    ├── Login.cy.js
+ │   │    ├── login.cy.js
  │   │    ├── Cart_Checkout.cy.js
- │   │    ├── Smoke.cy.js
+ │   │    └── smoke_test.cy.js
  │   ├── fixtures/
  │   │    └── user.json
- │   ├── support/
+ │   └── support/
+ │        ├── commands.js
+ │        ├── e2e.js
  │        └── Pages/
  │             └── SaucePage.js
  ├── cypress.config.js
@@ -83,16 +90,19 @@ You can run tests using the Cypress Test Runner or via command line (headless mo
 
 | Command | Description |
 | :--- | :--- |
-| `npx cypress open` | **Open Cypress Test Runner** (Interactive GUI mode) |
-| `npx cypress run` | **Run Full Test Suite** (Headless mode) |
-| `npx cypress run --env grep=@smoke` | **Run Tests by Tag** (e.g., only tests tagged `@smoke`) |
+| `npm run cy:open` | **Open Cypress Test Runner** (interactive GUI mode) |
+| `npm test` | **Run full test suite** (headless mode) |
+| `npm run test:smoke` | **Run smoke tests only** (`smoke_test.cy.js`) |
 
 ---
 
 ## ⚙️ CI/CD Integration
-* A **GitHub Actions** workflow is configured to run tests automatically on `push` or `pull requests`.
-* Generates **screenshots and video artifacts** for failed tests.
+* A **GitHub Actions** workflow runs the full suite in headless Chrome on every push and pull request to `main`, and can also be started manually from the **Actions** tab.
+* Dependencies are installed with `npm ci` and cached by the official `cypress-io/github-action`.
+* On failure, **screenshots** are uploaded as a build artifact (`cypress-screenshots`).
+* Failed tests are retried once in CI to absorb network blips from the live demo site.
 * **Workflow file:** `.github/workflows/cypress-tests.yml`
+* The badge at the top of this README shows the status of the latest run on `main`.
 
 ---
 
@@ -147,7 +157,7 @@ Ensure end-to-end automation coverage for critical flows in SauceDemo with maint
 
 ### CI/CD & Reporting
 * Automatic runs on GitHub push/pull requests.
-* Screenshots and video recordings.
+* Screenshots of failed tests uploaded as CI artifacts.
 
 ---
 
@@ -161,4 +171,4 @@ Please adhere to the following guidelines when contributing:
 ---
 
 ## 📜 License
-Created as part of the **Numeo AI assignment** by **Huzaifa Khalid** for educational and is intended for educational and demonstration purposes.
+Created by **Huzaifa Khalid** for educational and demonstration purposes.

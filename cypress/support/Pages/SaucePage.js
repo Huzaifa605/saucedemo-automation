@@ -4,7 +4,7 @@ class SaucePage {
   // Login Page Functions
   // -----------------------
   visitLogin() {
-    cy.visit('https://www.saucedemo.com/');
+    cy.visit('/');
   }
 
   usernameField() {
